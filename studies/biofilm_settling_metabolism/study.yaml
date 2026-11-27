@@ -1,5 +1,9 @@
 schema_version: 3
 name: biofilm_settling_metabolism
+simulator:
+  package: spatio-flux
+  ref: "1.5.5"
+  registry: git
 investigation: spatio-flux-test-suite
 title: Biofilm settling + metabolism
 status: complete

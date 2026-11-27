@@ -1,5 +1,9 @@
 schema_version: 3
 name: fig-08
+simulator:
+  package: spatio-flux
+  ref: "1.5.5"
+  registry: git
 title: Fig 8 — spatio-flux reference model
 investigation: paper-figures
 created: '2026-08-09'

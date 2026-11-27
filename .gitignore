@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+# run stores / generated outputs
+runs.db
+parquet-runs/
+*.zarr/
+out/
+out[0-9]*/
+charts/
+viz/

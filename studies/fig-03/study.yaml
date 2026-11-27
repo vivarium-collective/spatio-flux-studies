@@ -1,5 +1,9 @@
 schema_version: 3
 name: fig-03
+simulator:
+  package: spatio-flux
+  ref: "1.5.5"
+  registry: git
 title: Fig 3 — store diagram + place graph
 investigation: paper-figures
 created: '2026-08-09'

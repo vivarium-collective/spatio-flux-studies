@@ -1,5 +1,9 @@
 schema_version: 3
 name: ecoli_dfba
+simulator:
+  package: spatio-flux
+  ref: "1.5.5"
+  registry: git
 created: '2026-07-26'
 status: complete
 phase: Evaluate

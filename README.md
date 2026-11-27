@@ -1,5 +1,7 @@
 # spatio-flux-studies
 
+[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivarium-collective.github.io/spatio-flux-studies/workbench/)
+
 The **investigation workspace** for
 [spatio-flux](https://github.com/vivarium-collective/spatio-flux): its studies,
 investigations, figure pipeline, and reports. The **simulator** — the

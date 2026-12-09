@@ -1,6 +1,6 @@
 # spatio-flux-studies
 
-[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivarium-collective.github.io/spatio-flux-studies/workbench/)
+[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fspatio-flux-studies%2Fworkbench)
 
 The **investigation workspace** for
 [spatio-flux](https://github.com/vivarium-collective/spatio-flux): its studies,

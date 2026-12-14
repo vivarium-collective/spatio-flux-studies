@@ -408,16 +408,6 @@ _save_viz('fig-02', '2a_Milner_hyperedges', _render_one('image:visualizations/fi
 # 2b — process bigraph
 _save_viz('fig-02', '2b_process_bigraph', _render_one('image:visualizations/fig02b-processes.png', {}, RUNS_DB, STUDY_YAML))
 
-# **Figure 2a (hypergraph)**
-
-# Figure 2a (hypergraph)
-_save_viz('fig-02', 'Figure_2a_hypergraph', _render_one('image:visualizations/figure_2a.svg', {}, RUNS_DB, STUDY_YAML))
-
-# **Figure 2b (process bigraph)**
-
-# Figure 2b (process bigraph)
-_save_viz('fig-02', 'Figure_2b_process_bigraph', _render_one('image:visualizations/figure_2b.svg', {}, RUNS_DB, STUDY_YAML))
-
 # **Figure 2 (hypergraph + process bigraph)**
 
 # Figure 2 (hypergraph + process bigraph)

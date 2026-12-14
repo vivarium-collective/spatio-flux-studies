@@ -266,17 +266,19 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.monod_kinetics`** — `spec_spatio_flux_composites_metabolism_monod_kinetics` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.monod_kinetics`**
+#
+# Monod uptake and growth kinetics on a well-mixed pool of glucose and acetate — the simplest field-only metabolism model, with no spatial lattice or particles.
 
-spec_spatio_flux_composites_metabolism_monod_kinetics = materialize_composite('spatio_flux.composites.metabolism.monod_kinetics')
-describe_spec(spec_spatio_flux_composites_metabolism_monod_kinetics)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_monod_kinetics maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_monod_kinetics = dict(spec_spatio_flux_composites_metabolism_monod_kinetics['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_monod_kinetics, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_monod_kinetics['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_monod_kinetics = {
+    'model_id': 'overflow_metabolism',
+    'interval': 0.1,
+    'glucose' : 10.0,
+    'acetate' : 0.0,
+    'biomass' : 0.1,
+}
 
 # ### Run
 #
@@ -358,17 +360,18 @@ _save_viz('monod_kinetics', 'monod_kinetics.png', _render_one('image:charts/mono
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.ecoli_core_dfba`** — `spec_spatio_flux_composites_metabolism_ecoli_core_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.ecoli_core_dfba`**
+#
+# Dynamic FBA of a single E. coli core cell in a well-mixed medium, tracking extracellular glucose and acetate as biomass grows — the simplest single-cell metabolism model, with no space or particles.
 
-spec_spatio_flux_composites_metabolism_ecoli_core_dfba = materialize_composite('spatio_flux.composites.metabolism.ecoli_core_dfba')
-describe_spec(spec_spatio_flux_composites_metabolism_ecoli_core_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_ecoli_core_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_ecoli_core_dfba = dict(spec_spatio_flux_composites_metabolism_ecoli_core_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_ecoli_core_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_ecoli_core_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_ecoli_core_dfba = {
+    'model_id': 'ecoli core',
+    'glucose' : 10.0,
+    'acetate' : 0.0,
+    'biomass' : 0.1,
+}
 
 # ### Run
 #
@@ -442,17 +445,18 @@ _save_viz('ecoli_core_dfba', 'ecoli_core_dfba.png', _render_one('image:charts/ec
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.ecoli_dfba`** — `spec_spatio_flux_composites_metabolism_ecoli_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.ecoli_dfba`**
+#
+# Dynamic FBA of a single E. coli cell using the genome-scale iAF1260 model, tracking extracellular glucose and formate as biomass grows in a well-mixed medium.
 
-spec_spatio_flux_composites_metabolism_ecoli_dfba = materialize_composite('spatio_flux.composites.metabolism.ecoli_dfba')
-describe_spec(spec_spatio_flux_composites_metabolism_ecoli_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_ecoli_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_ecoli_dfba = dict(spec_spatio_flux_composites_metabolism_ecoli_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_ecoli_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_ecoli_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_ecoli_dfba = {
+    'model_id': 'ecoli',
+    'glucose' : 10.0,
+    'formate' : 5.0,
+    'biomass' : 0.1,
+}
 
 # ### Run
 #
@@ -526,17 +530,17 @@ _save_viz('ecoli_dfba', 'ecoli_dfba.png', _render_one('image:charts/ecoli_dfba.p
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.yeast_dfba`** — `spec_spatio_flux_composites_metabolism_yeast_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.yeast_dfba`**
+#
+# Dynamic FBA of a single yeast cell using the genome-scale iMM904 model, tracking extracellular glucose as biomass grows in a well-mixed medium.
 
-spec_spatio_flux_composites_metabolism_yeast_dfba = materialize_composite('spatio_flux.composites.metabolism.yeast_dfba')
-describe_spec(spec_spatio_flux_composites_metabolism_yeast_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_yeast_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_yeast_dfba = dict(spec_spatio_flux_composites_metabolism_yeast_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_yeast_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_yeast_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_yeast_dfba = {
+    'model_id': 'yeast',
+    'glucose' : 5.0,
+    'biomass' : 0.1,
+}
 
 # ### Run
 #
@@ -610,17 +614,18 @@ _save_viz('yeast_dfba', 'yeast_dfba.png', _render_one('image:charts/yeast_dfba.p
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.spatial.diffusion_process`** — `spec_spatio_flux_composites_spatial_diffusion_process` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.spatial.diffusion_process`**
+#
+# Finite-volume diffusion and advection of solute fields on a 2D lattice — glucose diffuses while a seeded band of dissolved biomass diffuses and advects — the field-transport building block underlying the spatial composites.
 
-spec_spatio_flux_composites_spatial_diffusion_process = materialize_composite('spatio_flux.composites.spatial.diffusion_process')
-describe_spec(spec_spatio_flux_composites_spatial_diffusion_process)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_spatial_diffusion_process maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_spatial_diffusion_process = dict(spec_spatio_flux_composites_spatial_diffusion_process['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_spatial_diffusion_process, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_spatial_diffusion_process['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_spatial_diffusion_process = {
+    'n_bins'        : [10, 20],
+    'bounds'        : [40.0, 80.0],
+    'diffusion_rate': 0.05,
+    'advection_rate': [0.0, 0.2],
+}
 
 # ### Run
 #
@@ -689,17 +694,20 @@ _save_viz('diffusion_process', 'diffusion_process.svg', _render_one('image:visua
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.particles.brownian_particles`** — `spec_spatio_flux_composites_particles_brownian_particles` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.particles.brownian_particles`**
+#
+# Brownian motion of mass-carrying agents in continuous space — the particle-only building block, with no fields or metabolism.
 
-spec_spatio_flux_composites_particles_brownian_particles = materialize_composite('spatio_flux.composites.particles.brownian_particles')
-describe_spec(spec_spatio_flux_composites_particles_brownian_particles)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_particles_brownian_particles maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_particles_brownian_particles = dict(spec_spatio_flux_composites_particles_brownian_particles['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_particles_brownian_particles, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_particles_brownian_particles['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_particles_brownian_particles = {
+    'n_bins'        : [10, 10],
+    'bounds'        : [50.0, 50.0],
+    'n_particles'   : 1,
+    'time_interval' : 0.1,
+    'diffusion_rate': 0.5,
+    'add_rate'      : 0.01,
+}
 
 # ### Run
 #
@@ -783,17 +791,19 @@ _save_viz('brownian_particles', 'brownian_particles_mass.png', _render_one('imag
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.particles.newtonian_particles`** — `spec_spatio_flux_composites_particles_newtonian_particles` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.particles.newtonian_particles`**
+#
+# Rigid-body particles under gravity that collide and crowd in continuous space via a Pymunk physics engine — the mechanics-only building block, with no fields or metabolism.
 
-spec_spatio_flux_composites_particles_newtonian_particles = materialize_composite('spatio_flux.composites.particles.newtonian_particles')
-describe_spec(spec_spatio_flux_composites_particles_newtonian_particles)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_particles_newtonian_particles maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_particles_newtonian_particles = dict(spec_spatio_flux_composites_particles_newtonian_particles['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_particles_newtonian_particles, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_particles_newtonian_particles['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_particles_newtonian_particles = {
+    'n_particles': 1,
+    'gravity'    : -0.2,
+    'elasticity' : 0.1,
+    'add_rate'   : 0.02,
+    'bounds'     : [50.0, 50.0],
+}
 
 # ### Run
 #
@@ -872,17 +882,19 @@ _save_viz('newtonian_particles', 'newtonian_particles_mass.png', _render_one('im
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.community_dfba`** — `spec_spatio_flux_composites_metabolism_community_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.community_dfba`**
+#
+# A well-mixed microbial community where several dFBA species and a Monod-kinetic population share the same extracellular substrate pools, producing competition and cross-feeding without spatial structure.
 
-spec_spatio_flux_composites_metabolism_community_dfba = materialize_composite('spatio_flux.composites.metabolism.community_dfba')
-describe_spec(spec_spatio_flux_composites_metabolism_community_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_community_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_community_dfba = dict(spec_spatio_flux_composites_metabolism_community_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_community_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_community_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_community_dfba = {
+    'dt'              : 1.0,
+    'kinetic_model_id': 'acetate_only',
+    'initial_biomass' : 0.1,
+    'glucose'         : 10.0,
+    'acetate'         : 0.0,
+}
 
 # ### Run
 #
@@ -956,17 +968,21 @@ _save_viz('community_dfba', 'community_dfba.png', _render_one('image:charts/comm
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.dfba_kinetics_community`** — `spec_spatio_flux_composites_metabolism_dfba_kinetics_community` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.dfba_kinetics_community`**
+#
+# A well-mixed community pairing a dFBA population with a Monod-kinetic population that share the same extracellular glucose and acetate pools, coupling two metabolic modeling styles in one environment.
 
-spec_spatio_flux_composites_metabolism_dfba_kinetics_community = materialize_composite('spatio_flux.composites.metabolism.dfba_kinetics_community')
-describe_spec(spec_spatio_flux_composites_metabolism_dfba_kinetics_community)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_dfba_kinetics_community maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_dfba_kinetics_community = dict(spec_spatio_flux_composites_metabolism_dfba_kinetics_community['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_dfba_kinetics_community, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_dfba_kinetics_community['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_dfba_kinetics_community = {
+    'dfba_model_id'     : 'ecoli core',
+    'kinetic_model_id'  : 'acetate_only',
+    'dfba_biomass_id'   : 'dfba biomass',
+    'kinetic_biomass_id': 'kinetic biomass',
+    'glucose'           : 10.0,
+    'acetate'           : 0.0,
+    'initial_biomass'   : 0.01,
+}
 
 # ### Run
 #
@@ -1041,17 +1057,16 @@ _save_viz('dfba_kinetics_community', 'dfba_kinetics_community.png', _render_one(
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.spatial.spatial_many_dfba`** — `spec_spatio_flux_composites_spatial_spatial_many_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.spatial.spatial_many_dfba`**
+#
+# A spatial microenvironment where every lattice site runs its own dFBA instance over local glucose, acetate, and dissolved biomass, resolving metabolism site by site across the grid.
 
-spec_spatio_flux_composites_spatial_spatial_many_dfba = materialize_composite('spatio_flux.composites.spatial.spatial_many_dfba')
-describe_spec(spec_spatio_flux_composites_spatial_spatial_many_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_spatial_spatial_many_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_spatial_spatial_many_dfba = dict(spec_spatio_flux_composites_spatial_spatial_many_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_spatial_spatial_many_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_spatial_spatial_many_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_spatial_spatial_many_dfba = {
+    'model_id': 'ecoli core',
+    'n_bins'  : [2, 4],
+}
 
 # ### Run
 #
@@ -1125,17 +1140,15 @@ _save_viz('spatial_many_dfba', 'spatial_many_dfba_timeseries.png', _render_one('
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.spatial.spatial_dfba_process`** — `spec_spatio_flux_composites_spatial_spatial_dfba_process` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.spatial.spatial_dfba_process`**
+#
+# A spatial microenvironment where a single vectorized dFBA process updates every lattice site at once, with six microbial species arranged in rows across a horizontal glucose gradient.
 
-spec_spatio_flux_composites_spatial_spatial_dfba_process = materialize_composite('spatio_flux.composites.spatial.spatial_dfba_process')
-describe_spec(spec_spatio_flux_composites_spatial_spatial_dfba_process)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_spatial_spatial_dfba_process maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_spatial_spatial_dfba_process = dict(spec_spatio_flux_composites_spatial_spatial_dfba_process['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_spatial_spatial_dfba_process, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_spatial_spatial_dfba_process['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_spatial_spatial_dfba_process = {
+    'n_bins': [5, 6],
+}
 
 # ### Run
 #
@@ -1214,17 +1227,18 @@ _save_viz('spatial_dfba_process', 'spatial_dfba_process_model_grid.png', _render
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.comets.comets_diffusion`** — `spec_spatio_flux_composites_comets_comets_diffusion` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.comets.comets_diffusion`**
+#
+# The classic COMETS field-only scenario: per-site dFBA on a lattice coupled to advection–diffusion of glucose, acetate, and dissolved biomass, with biomass seeded at the top edge.
 
-spec_spatio_flux_composites_comets_comets_diffusion = materialize_composite('spatio_flux.composites.comets.comets_diffusion')
-describe_spec(spec_spatio_flux_composites_comets_comets_diffusion)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_comets_comets_diffusion maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_comets_comets_diffusion = dict(spec_spatio_flux_composites_comets_comets_diffusion['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_comets_comets_diffusion, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_comets_comets_diffusion['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_comets_comets_diffusion = {
+    'dissolved_model_id': 'ecoli core',
+    'n_bins'            : [10, 10],
+    'bounds'            : [50.0, 50.0],
+    'advection_rate'    : [0.0, 0.2],
+}
 
 # ### Run
 #
@@ -1303,17 +1317,20 @@ _save_viz('comets_diffusion', 'comets_diffusion_snapshots.png', _render_one('ima
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.particles.br_particles_kinetics`** — `spec_spatio_flux_composites_particles_br_particles_kinetics` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.particles.br_particles_kinetics`**
+#
+# Brownian agents diffuse through a lattice of glucose and acetate, taking up substrate by Monod kinetics so that exchange updates both particle mass and the local fields, with agents dividing once they cross a mass threshold.
 
-spec_spatio_flux_composites_particles_br_particles_kinetics = materialize_composite('spatio_flux.composites.particles.br_particles_kinetics')
-describe_spec(spec_spatio_flux_composites_particles_br_particles_kinetics)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_particles_br_particles_kinetics maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_particles_br_particles_kinetics = dict(spec_spatio_flux_composites_particles_br_particles_kinetics['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_particles_br_particles_kinetics, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_particles_br_particles_kinetics['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_particles_br_particles_kinetics = {
+    'model_id'               : 'overflow_metabolism',
+    'division_mass_threshold': 5.0,
+    'n_bins'                 : [10, 10],
+    'bounds'                 : [50.0, 50.0],
+    'n_particles'            : 1,
+    'diffusion_rate'         : 0.25,
+}
 
 # ### Run
 #
@@ -1397,17 +1414,22 @@ _save_viz('br_particles_kinetics', 'br_particles_kinetics_mass.png', _render_one
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.particles.br_particles_dfba`** — `spec_spatio_flux_composites_particles_br_particles_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.particles.br_particles_dfba`**
+#
+# Brownian agents each run an internal dFBA model, exchanging glucose and acetate with the surrounding fields so that metabolic biomass accumulates as particle mass and drives division, over a vertical glucose gradient.
 
-spec_spatio_flux_composites_particles_br_particles_dfba = materialize_composite('spatio_flux.composites.particles.br_particles_dfba')
-describe_spec(spec_spatio_flux_composites_particles_br_particles_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_particles_br_particles_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_particles_br_particles_dfba = dict(spec_spatio_flux_composites_particles_br_particles_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_particles_br_particles_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_particles_br_particles_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_particles_br_particles_dfba = {
+    'particle_model_id'      : 'ecoli core',
+    'division_mass_threshold': 5.0,
+    'add_rate'               : 0.1,
+    'n_bins'                 : [10, 10],
+    'bounds'                 : [50.0, 50.0],
+    'n_particles'            : 1,
+    'diffusion_rate'         : 0.5,
+    'advection_rate'         : [0.0, 0.2],
+}
 
 # ### Run
 #
@@ -1491,17 +1513,24 @@ _save_viz('br_particles_dfba', 'br_particles_dfba_mass.png', _render_one('image:
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.comets.comets_br_particles_kinetics`** — `spec_spatio_flux_composites_comets_comets_br_particles_kinetics` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.comets.comets_br_particles_kinetics`**
+#
+# A COMETS-style scenario coupling lattice dFBA fields, advection–diffusion, and Brownian agents that run Monod kinetics against local concentrations, exchanging substrate with the fields and dividing at a mass threshold.
 
-spec_spatio_flux_composites_comets_comets_br_particles_kinetics = materialize_composite('spatio_flux.composites.comets.comets_br_particles_kinetics')
-describe_spec(spec_spatio_flux_composites_comets_comets_br_particles_kinetics)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_comets_comets_br_particles_kinetics maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_comets_comets_br_particles_kinetics = dict(spec_spatio_flux_composites_comets_comets_br_particles_kinetics['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_comets_comets_br_particles_kinetics, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_comets_comets_br_particles_kinetics['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_comets_comets_br_particles_kinetics = {
+    'division_mass_threshold': 5.0,
+    'dissolved_model_id'     : 'ecoli core',
+    'kinetic_model_id'       : 'overflow_metabolism',
+    'n_particles'            : 1,
+    'add_rate'               : 0.1,
+    'n_bins'                 : [10, 10],
+    'bounds'                 : [50.0, 50.0],
+    'diffusion_rate'         : 0.5,
+    'advection_rate'         : [0.0, 0.2],
+    'initial_min_max'        : {'glucose': (10, 10), 'acetate': (0, 0), 'dissolved biomass': (0, 0.1)},
+}
 
 # ### Run
 #
@@ -1585,17 +1614,23 @@ _save_viz('comets_br_particles_kinetics', 'comets_br_particles_kinetics_mass.png
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.comets.comets_br_particles_dfba`** — `spec_spatio_flux_composites_comets_comets_br_particles_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.comets.comets_br_particles_dfba`**
+#
+# The full COMETS-style composite: per-site lattice dFBA and advection–diffusion of substrates coupled to Brownian particles that each run an internal dFBA model, exchange with the fields, and divide as biomass accumulates.
 
-spec_spatio_flux_composites_comets_comets_br_particles_dfba = materialize_composite('spatio_flux.composites.comets.comets_br_particles_dfba')
-describe_spec(spec_spatio_flux_composites_comets_comets_br_particles_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_comets_comets_br_particles_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_comets_comets_br_particles_dfba = dict(spec_spatio_flux_composites_comets_comets_br_particles_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_comets_comets_br_particles_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_comets_comets_br_particles_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_comets_comets_br_particles_dfba = {
+    'particle_model_id'      : 'ecoli core',
+    'dissolved_model_id'     : 'ecoli core',
+    'division_mass_threshold': 3,
+    'n_particles'            : 1,
+    'add_rate'               : 0.3,
+    'n_bins'                 : [10, 10],
+    'bounds'                 : [50.0, 50.0],
+    'diffusion_rate'         : 0.5,
+    'field_advection_rate'   : [0.0, 0.2],
+}
 
 # ### Run
 #
@@ -1679,17 +1714,20 @@ _save_viz('comets_br_particles_dfba', 'comets_br_particles_dfba_mass.png', _rend
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.comets.comets_nt_particles_dfba`** — `spec_spatio_flux_composites_comets_comets_nt_particles_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.comets.comets_nt_particles_dfba`**
+#
+# Pymunk rigid-body particles that collide and settle under gravity while COMETS fields diffuse and a lattice kinetics process consumes substrate; each particle runs an internal dFBA model, exchanging with the local fields and dividing as it grows.
 
-spec_spatio_flux_composites_comets_comets_nt_particles_dfba = materialize_composite('spatio_flux.composites.comets.comets_nt_particles_dfba')
-describe_spec(spec_spatio_flux_composites_comets_comets_nt_particles_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_comets_comets_nt_particles_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_comets_comets_nt_particles_dfba = dict(spec_spatio_flux_composites_comets_comets_nt_particles_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_comets_comets_nt_particles_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_comets_comets_nt_particles_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_comets_comets_nt_particles_dfba = {
+    'particle_model_id' : 'ecoli core',
+    'dissolved_model_id': 'ecoli core',
+    'n_particles'       : 2,
+    'bounds'            : [50.0, 50.0],
+    'n_bins'            : [20, 20],
+    'advection_rate'    : [0.0, 0.2],
+}
 
 # ### Run
 #
@@ -1778,17 +1816,18 @@ _save_viz('comets_nt_particles_dfba', 'comets_nt_particles_dfba_mass_submasses.p
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.reference.spatioflux_reference_demo`** — `spec_spatio_flux_composites_reference_spatioflux_reference_demo` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.reference.spatioflux_reference_demo`**
+#
+# The flagship SpatioFlux reference model: Newtonian particles, each carrying a two-strain E. coli community with its own internal dFBA, swim through diffusing glucose and acetate fields, exchange substrate locally, and divide by splitting sub-masses between daughters.
 
-spec_spatio_flux_composites_reference_spatioflux_reference_demo = materialize_composite('spatio_flux.composites.reference.spatioflux_reference_demo')
-describe_spec(spec_spatio_flux_composites_reference_spatioflux_reference_demo)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_reference_spatioflux_reference_demo maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_reference_spatioflux_reference_demo = dict(spec_spatio_flux_composites_reference_spatioflux_reference_demo['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_reference_spatioflux_reference_demo, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_reference_spatioflux_reference_demo['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_reference_spatioflux_reference_demo = {
+    'bounds'     : [50.0, 50.0],
+    'n_bins'     : [10, 10],
+    'depth'      : 0.04,
+    'n_particles': 1,
+}
 
 # ### Run
 #
@@ -1877,17 +1916,18 @@ _save_viz('spatioflux_reference_demo', 'spatioflux_reference_demo_mass_submasses
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.reference.reference_demo_x2y2`** — `spec_spatio_flux_composites_reference_reference_demo_x2y2` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.reference.reference_demo_x2y2`**
+#
+# The SpatioFlux reference model on a finer field lattice with doubled bin counts in x and y: the same Newtonian particles carrying a two-strain internal-dFBA community, with local substrate exchange, diffusing glucose/acetate fields, and sub-mass-splitting division.
 
-spec_spatio_flux_composites_reference_reference_demo_x2y2 = materialize_composite('spatio_flux.composites.reference.reference_demo_x2y2')
-describe_spec(spec_spatio_flux_composites_reference_reference_demo_x2y2)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_reference_reference_demo_x2y2 maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_reference_reference_demo_x2y2 = dict(spec_spatio_flux_composites_reference_reference_demo_x2y2['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_reference_reference_demo_x2y2, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_reference_reference_demo_x2y2['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_reference_reference_demo_x2y2 = {
+    'bounds'     : [50.0, 50.0],
+    'n_bins'     : [20, 20],
+    'depth'      : 0.04,
+    'n_particles': 1,
+}
 
 # ### Run
 #
@@ -1976,17 +2016,18 @@ _save_viz('reference_demo_x2y2', 'reference_demo_x2y2_mass_submasses.png', _rend
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.metabolism.ecoli_core_dfba`** — `spec_spatio_flux_composites_metabolism_ecoli_core_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.metabolism.ecoli_core_dfba`**
+#
+# Dynamic FBA of a single E. coli core cell in a well-mixed medium, tracking extracellular glucose and acetate as biomass grows — the simplest single-cell metabolism model, with no space or particles.
 
-spec_spatio_flux_composites_metabolism_ecoli_core_dfba = materialize_composite('spatio_flux.composites.metabolism.ecoli_core_dfba')
-describe_spec(spec_spatio_flux_composites_metabolism_ecoli_core_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_metabolism_ecoli_core_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_metabolism_ecoli_core_dfba = dict(spec_spatio_flux_composites_metabolism_ecoli_core_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_metabolism_ecoli_core_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_metabolism_ecoli_core_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_metabolism_ecoli_core_dfba = {
+    'model_id': 'ecoli core',
+    'glucose' : 10.0,
+    'acetate' : 0.0,
+    'biomass' : 0.1,
+}
 
 # ### Run
 #
@@ -2054,17 +2095,18 @@ _save_viz('nutrient_starvation_control', 'nutrient_starvation_control_trajectory
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.novel.spatial_cross_feeding`** — `spec_spatio_flux_composites_novel_spatial_cross_feeding` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.novel.spatial_cross_feeding`**
+#
+# Spatial cross-feeding: strain A grows on glucose (seeded on one side) and secretes acetate that diffuses across the lattice to strain B (seeded on the no-glucose side), which grows on the acetate. An emergent spatial partnership — B cannot grow without A's secreted acetate bridge.
 
-spec_spatio_flux_composites_novel_spatial_cross_feeding = materialize_composite('spatio_flux.composites.novel.spatial_cross_feeding')
-describe_spec(spec_spatio_flux_composites_novel_spatial_cross_feeding)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_novel_spatial_cross_feeding maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_novel_spatial_cross_feeding = dict(spec_spatio_flux_composites_novel_spatial_cross_feeding['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_novel_spatial_cross_feeding, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_novel_spatial_cross_feeding['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_novel_spatial_cross_feeding = {
+    'model_id': 'ecoli core',
+    'n_bins'  : [10, 10],
+    'bounds'  : [50.0, 50.0],
+    'a_absent': False,
+}
 
 # ### Run
 #
@@ -2144,17 +2186,20 @@ _save_viz('spatial_cross_feeding_bridge', 'cross-feeding_field_movie', _render_o
 #
 # Each composite is a process-bigraph *document* — named processes wired by `inputs`/`outputs` ports over shared stores. Below, each composite shows what it does, then a **parameter cell** with its tunable knobs (the current default and what each one means). Edit any value, then re-run the **Run** section to rebuild and re-simulate with your changes.
 
-# **Composite `spatio_flux.composites.comets.comets_nt_particles_dfba`** — `spec_spatio_flux_composites_comets_comets_nt_particles_dfba` (materialized from its `@composite_generator`)
+# **The model — `spatio_flux.composites.comets.comets_nt_particles_dfba`**
+#
+# Pymunk rigid-body particles that collide and settle under gravity while COMETS fields diffuse and a lattice kinetics process consumes substrate; each particle runs an internal dFBA model, exchanging with the local fields and dividing as it grows.
 
-spec_spatio_flux_composites_comets_comets_nt_particles_dfba = materialize_composite('spatio_flux.composites.comets.comets_nt_particles_dfba')
-describe_spec(spec_spatio_flux_composites_comets_comets_nt_particles_dfba)
-
-# === Edit parameters for this composite, then run the Run cell ===
-# ov_spatio_flux_composites_comets_comets_nt_particles_dfba maps each tunable parameter to its current value (the generator's
-# defaults). Edit any entry; the Run cell rebuilds the composite with it.
-ov_spatio_flux_composites_comets_comets_nt_particles_dfba = dict(spec_spatio_flux_composites_comets_comets_nt_particles_dfba['_overrides'])
-import json as _json; print(_json.dumps(ov_spatio_flux_composites_comets_comets_nt_particles_dfba, indent=2, default=str))
-# e.g.:  ov_spatio_flux_composites_comets_comets_nt_particles_dfba['<parameter>'] = <value>
+# === Parameters — edit any value, then re-run from the Run cell below ===
+# Each entry is the composite's current default; the comment explains it.
+ov_spatio_flux_composites_comets_comets_nt_particles_dfba = {
+    'particle_model_id' : 'ecoli core',
+    'dissolved_model_id': 'ecoli core',
+    'n_particles'       : 2,
+    'bounds'            : [50.0, 50.0],
+    'n_bins'            : [20, 20],
+    'advection_rate'    : [0.0, 0.2],
+}
 
 # ### Run
 #

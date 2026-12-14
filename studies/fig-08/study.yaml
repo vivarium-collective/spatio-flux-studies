@@ -18,7 +18,7 @@ expected_behavior:
 - bigraph-loom image generated correctly
 visualizations:
 - name: 8a-reference-model.svg
-  address: image:visualizations/fig08-reference-model.svg
+  address: image:visualizations/fig08-reference-model.png
   chart: image
 - name: 8b-reference-snapshots.png
   address: image:visualizations/fig08b-reference-snapshots.png

@@ -18,7 +18,7 @@ expected_behavior:
 - bigraph-loom image generated correctly
 visualizations:
 - name: 7a-community-dfba.svg
-  address: image:visualizations/fig07-1-community-dfba.svg
+  address: image:visualizations/fig07-1-community-dfba.png
   chart: image
 - name: 7b-monod-kinetics.png
   address: image:visualizations/fig07b-monod-kinetics.png
@@ -30,13 +30,13 @@ visualizations:
   address: image:visualizations/fig07d-hybrid-community.png
   chart: image
 - name: 7e-comets.svg
-  address: image:visualizations/fig07-2-comets.svg
+  address: image:visualizations/fig07-2-comets.png
   chart: image
 - name: 7f-comets-snapshots.png
   address: image:visualizations/fig07f-comets-snapshots.png
   chart: image
 - name: 7g-brownian-particles.svg
-  address: image:visualizations/fig07-3-brownian-particles.svg
+  address: image:visualizations/fig07-3-brownian-particles.png
   chart: image
 - name: 7h-brownian-traces.png
   address: image:visualizations/fig07h-brownian-traces.png
